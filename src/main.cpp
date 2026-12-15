@@ -1,3 +1,5 @@
+//C:\Users\student\Documents\GitHub\TT_Driver_V1\.pio\libdeps\bluepill_f103c8\Simple FOC\src\drivers\hardware_specific\stm32
+// Modify line 128
 // Open loop motor control example
 #include <SimpleFOC.h>
 
@@ -6,8 +8,7 @@
 BLDCMotor motor = BLDCMotor(11);
 // BLDCDriver3PWM driver = BLDCDriver3PWM(pwmA, pwmB, pwmC, Enable(optional));
 //BLDCDriver3PWM driver = BLDCDriver3PWM(9, 5, 6, 8);
-BLDCDriver3PWM driver = BLDCDriver3PWM(6, 7, 8, 9);
-
+BLDCDriver3PWM driver = BLDCDriver3PWM(PB6, PB7, PB8, PB9);
 // Stepper motor & driver instance
 //StepperMotor motor = StepperMotor(50);
 //StepperDriver4PWM driver = StepperDriver4PWM(9, 5, 10, 6,  8);
@@ -25,6 +26,7 @@ void setup() {
 
   // use monitoring with serial 
   Serial.begin(115200);
+
   // enable more verbose output for debugging
   // comment out if not needed
   SimpleFOCDebug::enable(&Serial);
@@ -54,7 +56,7 @@ void setup() {
 
   // init motor hardware
   if(!motor.init()){
-    Serial.println("Motor init failed!");
+    Serial1.println("Motor init failed!");
     return;
   }
 
