@@ -7,9 +7,11 @@
 #include <SimpleFOC.h>
 
 // BLDCMotor(pole pair number);
-BLDCMotor motor = BLDCMotor(11);
+BLDCMotor motor = BLDCMotor(11); //GBM4108
+//BLDCMotor motor = BLDCMotor(7); //GM2804
+
 // BLDCDriver3PWM(pwmA, pwmB, pwmC, Enable(optional));
-//BLDCDriver3PWM driver = BLDCDriver3PWM(9, 10, 11, 12); // set your pins
+
 BLDCDriver3PWM driver = BLDCDriver3PWM(PB6, PB7, PB8, PB9);
 
 // instantiate the commander
@@ -27,8 +29,11 @@ void setup() {
 
   // driver config
   // power supply voltage [V]
+  //For the GM2804 I would start at 12
   driver.voltage_power_supply = 16; //set your power supply voltage;
+  
   // limit the maximal dc voltage the driver can set
+  //For the GM2804 I would start at 12
   driver.voltage_limit = 16; //set your voltage limit; Usually half of power supply voltage is a good 
   if(!driver.init()){
     Serial.println("Driver init failed!");
@@ -40,6 +45,7 @@ void setup() {
   // limiting motor movements
   // start very low for high resistance motors
   // current = voltage / resistance, so try to be well under 1Amp
+  //For the GM2804 I would start at 8
   motor.voltage_limit = 12; //set your voltage limit in volts;   // [V]
  
   // open loop control config
